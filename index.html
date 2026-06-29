@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<!--
+==========================================================================
+ 
+WIKI DE DISEÑO MULTIMEDIA  ·  PÁGINA INTERNA
+  Tema: DISEÑO DE NAVEGACIÓN
+  Pareja: Daria Valeria Ramón Caballero · Raúl Alejandro Rodríguez Aguirre
+  Materia: Programación en Ambiente Web · Prof. José Córdoba García
+  Proyecto Integrador · Etapa 4 (fase PROTOTIPA del Modelo E3 Web)
+
+  Estructura: wireframe del Equipo 2 (Etapa 2)
+  Estilo visual: manual gráfico del Equipo 1 (Etapa 3)
+
+==========================================================================
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Daria Valeria Ramón Caballero y Raúl Alejandro Rodríguez Aguirre">
+  <meta name="description" content="Diseño de navegación: qué es, tipos de menús y buenas prácticas para guiar al usuario dentro de un sitio web.">
+  <title>Diseño de Navegación · Wiki de Diseño Multimedia</title>
+
+  <!-- Tipografías del manual de estilo: PT Sans Narrow, Oxygen y Roboto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oxygen:wght@400;700&family=PT+Sans+Narrow:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Hoja de estilos del sitio -->
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+  <!-- ====================== ENCABEZADO (azul noche) ====================== -->
+  <header class="site-header">
+    <div class="contenedor header-grid">
+
+      <!-- Imagotipo: esquina superior izquierda, redirige al inicio -->
+      <a href="index.html" class="imagotipo" aria-label="Ir al inicio de la wiki">
+        <span class="imagotipo-marca">◎</span>
+        <span class="imagotipo-texto">WIKI<strong>UX</strong></span>
+      </a>
+
+      <!-- Buscador global, presente en todos los niveles -->
+      <form class="buscador" role="search" action="#" onsubmit="return false;">
+        <label for="q" class="sr-only">Buscar en la wiki</label>
+        <input type="search" id="q" name="q" placeholder="Buscar en la wiki…">
+        <button type="submit" class="buscador-btn" aria-label="Buscar">
+          <img src="img/iconos/buscador.svg" alt="" width="18" height="18">
+        </button>
+      </form>
+
+      <!-- Botón hamburguesa (solo visible en tablet/móvil) -->
+      <button class="hamburguesa" id="btnMenu" aria-label="Abrir menú" aria-expanded="false">
+        <img src="img/iconos/hamburguesa.svg" alt="" width="26" height="26">
+      </button>
+    </div>
+
+    <!-- Menú de navegación principal horizontal -->
+    <nav class="menu-principal" id="menuPrincipal" aria-label="Navegación principal">
+      <div class="contenedor">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="#">UX</a></li>
+          <li><a href="#">Diseño Web</a></li>
+          <li><a href="#">Design Thinking</a></li>
+          <li><a href="#">Interacción</a></li>
+          <li><a href="#">Arquitectura Web</a></li>
+          <li><a href="navegacion.html" class="activo" aria-current="page">Navegación</a></li>
+          <li><a href="#">Diseño Visual</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ====================== MIGAS DE PAN ====================== -->
+  <nav class="breadcrumb contenedor" aria-label="Ruta de navegación">
+    <a href="index.html">Inicio</a>
+    <span>›</span>
+    <a href="#">Categorías</a>
+    <span>›</span>
+    <span class="actual">Diseño de Navegación</span>
+  </nav>
+
+  <!-- ====================== HERO DEL ARTÍCULO ====================== -->
+  <section class="hero contenedor">
+    <div class="hero-texto">
+      <h1 class="display">DISEÑO DE NAVEGACIÓN</h1>
+
+      <!-- Accesos rápidos a las secciones del artículo -->
+      <div class="accesos-rapidos">
+        <a href="#introduccion" class="btn btn-secundario">Introducción</a>
+        <a href="#materiales" class="btn btn-secundario">Materiales</a>
+        <a href="#referencias" class="btn btn-secundario">Referencias</a>
+      </div>
+
+      <p class="parrafo-intro">
+        La navegación es lo que decide si una persona encuentra lo que busca
+        o se da por vencida. Aquí Mauro descubre cómo el diseño de navegación
+        ordena un sitio para que cualquier usuario sepa dónde está, a dónde
+        puede ir y cómo regresar.
+      </p>
+    </div>
+
+    <div class="hero-media">
+      <!-- Imagen hero generada con IA (recuerda optimizarla en Squoosh.app) -->
+      <img src="img/hero-navegacion.png"
+           alt="Ilustración de una persona recorriendo la interfaz de un sitio web guiada por su sistema de navegación"
+           style="width:100%; height:auto;">
+    </div>
+  </section>
+
+  <!-- ====================== CUERPO: 8 columnas + 4 de apoyo ====================== -->
+  <div class="contenido contenedor">
+
+    <!-- ---------- COLUMNA PRINCIPAL (8 columnas) ---------- -->
+    <main class="columna-principal">
+
+      <article id="introduccion">
+        <p class="seccion-eyebrow">Contenido general</p>
+        <h2 class="head1">¿Qué es el diseño de navegación?</h2>
+        <p class="cuerpo">
+          La primera vez que Mauro abrió un sitio para una tarea, se perdió en
+          menos de un minuto: tres menús distintos, ningún botón claro para
+          volver y un buscador que no encontraba nada. No era que faltara
+          información, era que faltaba <strong>navegación</strong>.
+        </p>
+        <p class="cuerpo">
+          El diseño de navegación es el sistema de menús, enlaces y señales que
+          permite a una persona moverse por un sitio web sin esfuerzo. Responde
+          a tres preguntas que el usuario se hace todo el tiempo: dónde estoy,
+          a dónde puedo ir y cómo regreso. Cuando esas tres respuestas están a
+          la vista, la persona avanza con confianza; cuando no, abandona la
+          página.
+        </p>
+      </article>
+
+      <article id="buena-mala">
+        <h2 class="head1">Navegación clara contra navegación confusa</h2>
+        <h3 class="head2">Una buena navegación guía sin que se note</h3>
+        <p class="cuerpo">
+          En un sitio bien diseñado, el menú está siempre en el mismo lugar, las
+          etiquetas dicen exactamente a dónde llevan y el usuario nunca depende
+          del botón de retroceso del navegador. Mauro lo comprobó en un prototipo
+          hecho con Justinmind: cada sección estaba a un clic de distancia.
+        </p>
+        <figure class="figura">
+          <img src="img/nav-buena.webp"
+               alt="Prototipo en Justinmind con un menú superior claro y secciones bien ordenadas"
+               width="760" height="460">
+          <figcaption>Ejemplo de buena navegación: menú visible y jerarquía ordenada (Justinmind).</figcaption>
+        </figure>
+
+        <h3 class="head2">Una mala navegación obliga a adivinar</h3>
+        <p class="cuerpo">
+          En el extremo opuesto, un sitio saturado mezcla colores, enlaces y
+          ventanas que compiten por la atención. La persona ya no navega: adivina.
+          El caso de <em>The Big Ugly Website</em> reúne casi todos los errores en
+          una sola pantalla y sirve como recordatorio de qué no hacer.
+        </p>
+        <figure class="figura">
+          <img src="img/nav-mala.png"
+               alt="Captura de The Big Ugly Website con elementos desordenados y navegación confusa"
+               width="760" height="460">
+          <figcaption>Ejemplo de mala navegación: exceso de elementos sin jerarquía (The Big Ugly Website).</figcaption>
+        </figure>
+      </article>
+
+      <article id="materiales">
+        <h2 class="head1">Tipos de menú según el dispositivo</h2>
+        <p class="cuerpo">
+          No existe un único menú correcto: el formato cambia con el tamaño de la
+          pantalla. Estos son los tres patrones que sostienen la navegación de la
+          wiki.
+        </p>
+
+        <ul class="tarjetas-menu">
+          <li class="tarjeta">
+            <img src="img/iconos/hamburguesa.svg" alt="" width="40" height="40">
+            <h3 class="head2">Menú hamburguesa</h3>
+            <p class="cuerpo">
+              En móvil, las opciones se ocultan tras el ícono de tres líneas y se
+              despliegan como panel vertical. Ahorra espacio y deja el protagonismo
+              al contenido.
+            </p>
+          </li>
+          <li class="tarjeta">
+            <img src="img/iconos/buscador.svg" alt="" width="40" height="40">
+            <h3 class="head2">Buscador</h3>
+            <p class="cuerpo">
+              Disponible en todos los niveles, permite saltar directo a un artículo
+              por palabra clave sin recorrer toda la jerarquía del sitio.
+            </p>
+          </li>
+          <li class="tarjeta">
+            <img src="img/iconos/sitemap.svg" alt="" width="40" height="40">
+            <h3 class="head2">Mapa del sitio</h3>
+            <p class="cuerpo">
+              El sitemap muestra cómo se conectan las secciones. Ayuda al usuario a
+              entender la estructura completa y a los buscadores a indexar el sitio.
+            </p>
+          </li>
+        </ul>
+      </article>
+
+      <article id="video">
+        <h2 class="head1">Material extra: experiencia de usuario</h2>
+        <p class="cuerpo">
+          La navegación es una pieza de algo más grande: la experiencia de usuario.
+          Este video introduce el concepto de UX y deja claro por qué moverse con
+          facilidad por un sitio es parte de sentirse bien atendido.
+        </p>
+        <!-- Video embebido "¿Qué es UX?" · canal Tecnología 4.0
+             Reemplaza VIDEO_ID por el identificador real del video de YouTube -->
+        <div class="video-wrapper">
+          <iframe src="https://www.youtube.com/embed/4x3yIyuUTAU"
+                  title="¿Qué es UX? · Tecnología 4.0"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen></iframe>
+        </div>
+      </article>
+
+      <!-- ---------- REFERENCIAS ---------- -->
+      <section id="referencias" class="referencias">
+        <h2 class="head1">Referencias</h2>
+        <ul class="lista-referencias">
+          <li class="detalle">
+            Justinmind. (s. f.). <em>Prototyping and wireframing tool</em>.
+            Recuperado de https://www.justinmind.com
+          </li>
+          <li class="detalle">
+            Nielsen Norman Group. (2024). <em>Navigation: principles and usability</em>.
+            Recuperado de https://www.nngroup.com
+          </li>
+          <li class="detalle">
+            Mozilla Developer Network. (2024). <em>Web design best practices</em>.
+            Recuperado de https://developer.mozilla.org
+          </li>
+          <li class="detalle">
+            Flaticon. (s. f.). <em>Íconos de interfaz: menú, búsqueda y sitemap</em>.
+            Recuperado de https://www.flaticon.com
+          </li>
+        </ul>
+      </section>
+
+      <!-- ---------- BOTONES DE NAVEGACIÓN ADICIONAL ---------- -->
+      <nav class="nav-adicional" aria-label="Navegación entre artículos">
+        <a href="#" class="btn btn-secundario">‹ Tema anterior</a>
+        <a href="#top" class="btn btn-secundario">↑ Subir al inicio</a>
+        <a href="#" class="btn btn-primario">Tema siguiente ›</a>
+      </nav>
+
+    </main>
+
+    <!-- ---------- COLUMNA DE APOYO (4 columnas): índice con anclas ---------- -->
+    <aside class="columna-apoyo" aria-label="Índice del artículo">
+      <div class="indice">
+        <p class="indice-titulo">En este artículo</p>
+        <ul>
+          <li><a href="#introduccion">¿Qué es?</a></li>
+          <li><a href="#buena-mala">Buena vs. mala navegación</a></li>
+          <li><a href="#materiales">Tipos de menú</a></li>
+          <li><a href="#video">Material extra (UX)</a></li>
+          <li><a href="#referencias">Referencias</a></li>
+        </ul>
+      </div>
+    </aside>
+
+  </div><!-- /.contenido -->
+
+  <!-- ====================== PIE DE PÁGINA (azul noche) ====================== -->
+  <footer class="site-footer">
+    <div class="contenedor footer-grid">
+
+      <div class="footer-col footer-marca">
+        <span class="imagotipo-texto">WIKI<strong>UX</strong></span>
+        <p class="detalle">Conocimiento que conecta.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Menú</h4>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="#">Categorías</a></li>
+          <li><a href="#">Artículos</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Recursos</h4>
+        <ul>
+          <li><a href="#">Glosario</a></li>
+          <li><a href="#">Guías</a></li>
+          <li><a href="#">Material extra</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Legales</h4>
+        <ul>
+          <li><a href="#">Aviso de privacidad</a></li>
+          <li><a href="#">Términos y condiciones</a></li>
+        </ul>
+      </div>
+
+    </div>
+    <p class="footer-copy detalle">© 2026 Wiki de Diseño Multimedia · UVM. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- ====================== JAVASCRIPT: menú hamburguesa ====================== -->
+  <script>
+    // Abre y cierra el menú principal en tablet/móvil
+    (function () {
+      var btn = document.getElementById('btnMenu');
+      var menu = document.getElementById('menuPrincipal');
+      btn.addEventListener('click', function () {
+        var abierto = menu.classList.toggle('abierto');
+        btn.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+      });
+    })();
+  </script>
+
+</body>
+</html>
